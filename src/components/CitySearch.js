@@ -66,7 +66,7 @@ function CitySearch({ onSelectCity }) {
     return (
         <div className="city-search">
             <div className='search-block'>
-                <img src={search}></img>
+                <img src={search} alt="" aria-hidden="true" />
                 <input
                     type="text"
                     placeholder={t('searchPlaceholder')}
