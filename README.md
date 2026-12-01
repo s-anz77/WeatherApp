@@ -1,70 +1,69 @@
-# Getting Started with Create React App
+# WeatherApp
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+WeatherApp is a responsive web application for viewing current weather and forecasts for a selected city. Search for a city, choose one from the carousel, or use your browser's location.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- City search with suggestions.
+- Daily forecast with high and low temperatures, humidity, wind, precipitation probability, and weather conditions.
+- Hourly temperature chart and daylight timeline showing sunrise, sunset, and the current time.
+- Temperature units: °C and °F. Wind speed units: km/h and mph.
+- Carousel featuring 50 capital cities and Pyatigorsk, with automatic scrolling, drag support, and clickable cards.
+- Browser geolocation with reverse lookup of the city name.
+- Favorite locations saved in the browser.
+- Russian and English interface; the selected language is saved between visits.
+- City photos used as the weather card background when available.
+- Moscow is displayed by default when the app is first opened.
 
-### `npm start`
+## Technology and data sources
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- React and Create React App
+- i18next and react-i18next
+- CSS
+- Open-Meteo for weather data and city search
+- OpenStreetMap Nominatim for reverse geocoding
+- Wikimedia Commons for city photos
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+The current API integrations do not require API keys. The user must grant the browser permission to access their location. Geolocation requires HTTPS on deployed websites.
 
-### `npm test`
+## Run locally
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+You need Node.js and npm.
 
-### `npm run build`
+```bash
+git clone <repository-url>
+cd <project-folder>
+npm install
+npm start
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The app will be available at `http://localhost:3000`. The development server reloads the page when source files change.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Build
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm run build
+```
 
-### `npm run eject`
+Create React App generates the production build in the `build/` directory.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Deploy to Railway
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+1. Push the project to GitHub and create a Railway project from that repository.
+2. In the service settings, set:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+   - **Build Command:** `npm run build`
+   - **Start Command:** `npm run start:prod`
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+3. After the first successful deployment, open **Settings → Networking → Generate Domain** to get a public URL.
 
-## Learn More
+The `start:prod` script serves the `build/` directory with `serve -s build -l $PORT`. The `.npmrc` file enables `legacy-peer-deps` to work around the conflict between optional TypeScript peer dependencies declared by `react-scripts@5` and current i18next versions. This project itself is written in JavaScript.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## npm scripts
 
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+| Command | Description |
+| --- | --- |
+| `npm start` | Start the development server |
+| `npm run build` | Create a production build in `build/` |
+| `npm run start:prod` | Serve the production build on the port provided by `PORT` |
+| `npm test` | Run Create React App tests in interactive mode |

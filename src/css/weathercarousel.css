@@ -1,0 +1,101 @@
+.weather-carousel {
+    /* Растягиваем карусель на ширину окна, даже если она внутри узкого контейнера */
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    overflow: hidden;
+    padding: 20px 0;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+
+    /* Необязательно: мягкое исчезновение карточек по краям */
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 8%,
+        black 92%,
+        transparent
+    );
+}
+
+.weather-carousel__track {
+    display: flex;
+    width: max-content;
+    gap: 20px;
+    will-change: transform;
+}
+
+.weather-carousel:active {
+    cursor: grabbing;
+}
+
+.weather-carousel__card {
+    flex: 0 0 260px;
+    box-sizing: border-box;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.weather-carousel__skeleton-card {
+    display: flex;
+    flex: 0 0 260px;
+    flex-direction: column;
+    gap: 12px;
+    box-sizing: border-box;
+    height: 190px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+}
+
+.weather-carousel__skeleton-card span {
+    height: 18px;
+}
+
+.weather-carousel__skeleton-card span:first-child {
+    width: 65%;
+    height: 24px;
+}
+
+.weather-carousel__skeleton-card span:nth-child(2) {
+    width: 45%;
+    height: 48px;
+}
+
+.weather-carousel__skeleton-card span:nth-child(3) {
+    width: 75%;
+}
+
+.weather-carousel__skeleton-card span:nth-child(4) {
+    width: 55%;
+}
+
+.weather-carousel__card:hover,
+.weather-carousel__card:focus-visible {
+    border-color: rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.16);
+    outline: none;
+}
+
+.weather-carousel__card strong {
+    display: block;
+    margin: 12px 0;
+    font-size: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .weather-carousel {
+        mask-image: none;
+    }
+}

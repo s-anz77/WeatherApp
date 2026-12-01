@@ -1,0 +1,33 @@
+h2 {
+    text-align: center;
+    font-size: 40px;
+    margin: 20px;
+}
+
+.cities {
+    display: flex;
+    gap: 1em;
+}
+
+.city {
+    border-radius: 20px;
+    box-sizing: border-box;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.city-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.city-temp {
+    display: flex;
+    align-items: center;
+}

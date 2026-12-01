@@ -1,0 +1,107 @@
+.city-search {
+    width: 30%;
+    color: aliceblue;
+    position: relative;
+    z-index: 100;
+}
+
+.search-block {
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    outline-offset: 0px;
+    color: aliceblue;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.search-block img {
+    position: absolute;
+    left: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 10px 10px 10px 35px;
+    border:none;
+    background: none;
+    font-size: 16px;
+    color: #b6cbd0;
+}
+
+.search-block input:focus-visible {
+    border: none;
+    outline-offset: 0px;
+    outline: none;
+}
+
+.city-search .city-list {
+    list-style: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    box-sizing: border-box;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 10px;
+    z-index: 1001;
+}
+
+.city-search .city-list > li {
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 10px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    outline-offset: 0px;
+    color: aliceblue;
+
+    display: flex;
+    align-items: center;
+}
+
+.city-search .city-list > li:not(:first-child) {
+    margin-top: 10px;
+}
+
+.city-search .city-list > li:hover {
+    border: 1px solid rgba(255, 255, 255, 0.556);
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.221);
+}
+
+.city-search .city-list > li .name {
+    display: flex;
+    align-items: center;
+}
+
+.city-search .city-list > li .name svg {
+    margin-right: 5px;
+}
+
+.city-search .city-list > li span {
+    margin-right: 10px;
+}
+
+.searchInfo {
+    margin-top: 10px;
+}
+
+.searchInfo.error {
+    color: rgb(138, 44, 44);
+}
